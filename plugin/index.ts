@@ -17,12 +17,14 @@ import { version } from "./version.js";
 import { createGzipSizeGetter, createBrotliSizeGetter, SizeGetter } from "./compress.js";
 
 import { TemplateType } from "./template-types.js";
+import { getTemplateOptionsError, type TemplateOptions } from "./template-options.js";
 import { replaceHashPlaceholders } from "./module-mapper.js";
 import { collectReport, selectReport, buildReport } from "./report.js";
 import { renderTemplate } from "./render-template.js";
 import type { Filter } from "../shared/create-filter.js";
 
 export type { BundlerOutputOptions, VisualizerPlugin } from "./bundler-types.js";
+export type { TemplateOptions } from "./template-options.js";
 
 const WARN_SOURCEMAP_DISABLED =
   "rollup output configuration missing sourcemap = true. You should add output.sourcemap = true or disable sourcemap in this plugin";
@@ -95,6 +97,9 @@ export interface PluginVisualizerOptions {
    * @default false
    */
   brotliSize?: boolean;
+
+  /** Options for the generated report's UI. */
+  templateOptions?: TemplateOptions;
 
   /**
    * If plugin should use sourcemap to calculate sizes of modules. By idea it will present more accurate results.
@@ -201,6 +206,14 @@ export function visualizer(
       const brotliSizeRequested = !!opts.brotliSize;
       const gzipSize = gzipSizeRequested && !opts.sourcemap;
       const brotliSize = brotliSizeRequested && !opts.sourcemap;
+
+      const defaultSize = opts.templateOptions?.defaultSize;
+      const templateOptionsError = getTemplateOptionsError(
+        { defaultSize },
+        { gzip: gzipSize, brotli: brotliSize },
+      );
+      if (templateOptionsError) this.error(templateOptionsError);
+
       const gzipSizeGetter = gzipSize
         ? createGzipSizeGetter(typeof opts.gzipSize === "object" ? opts.gzipSize : {})
         : defaultSizeGetter;
@@ -247,6 +260,7 @@ export function visualizer(
         ...report,
         env: {
           rollup: this.meta.rollupVersion,
+          ...(defaultSize !== undefined && { templateOptions: { defaultSize } }),
         },
         options: {
           gzip: gzipSize,

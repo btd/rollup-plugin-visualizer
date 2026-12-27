@@ -46,6 +46,7 @@ export interface VisualizerData {
   nodeParts: Record<ModuleUID, ModulePart>;
   nodeMetas: Record<ModuleUID, ModuleMeta>;
   env: {
+    templateOptions?: { defaultSize?: "rendered" | "gzip" | "brotli" };
     [key: string]: unknown;
   };
   options: {

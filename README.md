@@ -236,6 +236,7 @@ Produces a Markdown report with summary tables and notes about config and size p
 - `template` (`string`, default `treemap`): Report type: `sunburst`, `treemap`, `treemap-v2`, `treemap-3d`, `network`, `raw-data`, `list`, `markdown`, `flamegraph`.
 - `gzipSize` (`boolean`, default `false`): Include gzip size in the report.
 - `brotliSize` (`boolean`, default `false`): Include Brotli size in the report.
+- `templateOptions.defaultSize` (`"rendered"` | `"gzip"` | `"brotli"`, default `"rendered"`): Size selected when a chart with a size selector opens. `"gzip"` needs `gzipSize` and `"brotli"` needs `brotliSize`, both without `sourcemap`; otherwise the build fails.
 
 ### Advanced options (only if needed)
 

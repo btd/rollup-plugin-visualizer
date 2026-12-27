@@ -5,6 +5,7 @@ import { useContext, useMemo, useState } from "preact/hooks";
 import { isModuleTree, ModuleTree, ModuleTreeLeaf, SizeKey } from "../../shared/types";
 
 import { SideBar } from "../sidebar";
+import { getDefaultSize } from "../sizes";
 import { useFilter } from "../use-filter";
 import { Chart } from "./chart";
 
@@ -14,7 +15,7 @@ export const Main: FunctionalComponent = () => {
   const { availableSizeProperties, rawHierarchy, getModuleSize, layout, data } =
     useContext(StaticContext);
 
-  const [sizeProperty, setSizeProperty] = useState<SizeKey>(availableSizeProperties[0]);
+  const [sizeProperty, setSizeProperty] = useState<SizeKey>(() => getDefaultSize(data));
 
   const [selectedNode, setSelectedNode] = useState<
     HierarchyRectangularNode<ModuleTree | ModuleTreeLeaf> | undefined

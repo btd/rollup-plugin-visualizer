@@ -1,6 +1,7 @@
 import opn from "open";
 
 import { renderTemplate } from "../render-template.js";
+import { getTemplateOptionsError } from "../template-options.js";
 import { parseCliArgs } from "./options.js";
 import {
   filterCompatibleReports,
@@ -24,6 +25,11 @@ export const runCli = async (args: string[]): Promise<void> => {
       brotli: compatibleReports.every((report) => report.data.options.brotli),
     };
   }
+  const templateOptionsError = getTemplateOptionsError(
+    data.env.templateOptions ?? {},
+    data.options,
+  );
+  if (templateOptionsError) throw new Error(templateOptionsError);
   const content = await renderTemplate(options.template, {
     title: options.title,
     data: JSON.stringify(data),

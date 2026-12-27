@@ -614,6 +614,7 @@ var drawChart = (function (exports) {
       }
       return availableSizeProperties;
   };
+  const getDefaultSize = ({ env }) => { var _a, _b; return \`\${(_b = (_a = env.templateOptions) === null || _a === void 0 ? void 0 : _a.defaultSize) !== null && _b !== void 0 ? _b : "rendered"}Length\`; };
 
   const renderEmptyReport = (parentNode) => {
       Q(a$1("div", { role: "status", children: "No modules to display." }), parentNode);
@@ -3629,7 +3630,7 @@ var drawChart = (function (exports) {
 
   const Main = () => {
       const { availableSizeProperties, rawHierarchy, getModuleSize, layout, data } = j(StaticContext);
-      const [sizeProperty, setSizeProperty] = d(availableSizeProperties[0]);
+      const [sizeProperty, setSizeProperty] = d(() => getDefaultSize(data));
       const [selectedNode, setSelectedNode] = d(undefined);
       const { getModuleFilterMultiplier, setExcludeFilter, setIncludeFilter } = useFilter();
       console.time("getNodeSizeMultiplier");
@@ -15080,6 +15081,7 @@ var drawChart = (function (exports) {
       }
       return availableSizeProperties;
   };
+  const getDefaultSize = ({ env }) => { var _a, _b; return \`\${(_b = (_a = env.templateOptions) === null || _a === void 0 ? void 0 : _a.defaultSize) !== null && _b !== void 0 ? _b : "rendered"}Length\`; };
 
   const renderEmptyReport = (parentNode) => {
       Q(a$1("div", { role: "status", children: "No modules to display." }), parentNode);
@@ -18044,7 +18046,7 @@ var drawChart = (function (exports) {
 
   const Main = () => {
       const { availableSizeProperties, rawHierarchy, getModuleSize, layout, data } = j(StaticContext);
-      const [sizeProperty, setSizeProperty] = d(availableSizeProperties[0]);
+      const [sizeProperty, setSizeProperty] = d(() => getDefaultSize(data));
       const [selectedNode, setSelectedNode] = d(undefined);
       const { getModuleFilterMultiplier, setExcludeFilter, setIncludeFilter } = useFilter();
       const getNodeSizeMultiplier = w(() => {
@@ -18857,6 +18859,7 @@ var drawChart = (function (exports) {
       }
       return availableSizeProperties;
   };
+  const getDefaultSize = ({ env }) => { var _a, _b; return \`\${(_b = (_a = env.templateOptions) === null || _a === void 0 ? void 0 : _a.defaultSize) !== null && _b !== void 0 ? _b : "rendered"}Length\`; };
 
   const renderEmptyReport = (parentNode) => {
       Q(a$1("div", { role: "status", children: "No modules to display." }), parentNode);
@@ -22097,7 +22100,7 @@ var drawChart = (function (exports) {
 
   const Main = () => {
       const { availableSizeProperties, rawHierarchy, getModuleSize, layout, data } = j(StaticContext);
-      const [sizeProperty, setSizeProperty] = d(availableSizeProperties[0]);
+      const [sizeProperty, setSizeProperty] = d(() => getDefaultSize(data));
       const [selectedNode, setSelectedNode] = d(undefined);
       const { getModuleFilterMultiplier, setExcludeFilter, setIncludeFilter } = useFilter();
       console.time("getNodeSizeMultiplier");
@@ -24448,6 +24451,7 @@ var drawChart = (function (exports) {
       }
       return availableSizeProperties;
   };
+  const getDefaultSize = ({ env }) => { var _a, _b; return \`\${(_b = (_a = env.templateOptions) === null || _a === void 0 ? void 0 : _a.defaultSize) !== null && _b !== void 0 ? _b : "rendered"}Length\`; };
 
   const renderEmptyReport = (parentNode) => {
       Q(a$1("div", { role: "status", children: "No modules to display." }), parentNode);
@@ -27463,7 +27467,7 @@ var drawChart = (function (exports) {
 
   const Main = () => {
       const { availableSizeProperties, rawHierarchy, getModuleSize, layout, data } = j(StaticContext);
-      const [sizeProperty, setSizeProperty] = d(availableSizeProperties[0]);
+      const [sizeProperty, setSizeProperty] = d(() => getDefaultSize(data));
       const [selectedNode, setSelectedNode] = d(undefined);
       const { getModuleFilterMultiplier, setExcludeFilter, setIncludeFilter } = useFilter();
       console.time("getNodeSizeMultiplier");
@@ -38902,6 +38906,7 @@ var drawChart = (function (exports) {
       }
       return availableSizeProperties;
   };
+  const getDefaultSize = ({ env }) => { var _a, _b; return \`\${(_b = (_a = env.templateOptions) === null || _a === void 0 ? void 0 : _a.defaultSize) !== null && _b !== void 0 ? _b : "rendered"}Length\`; };
 
   const renderEmptyReport = (parentNode) => {
       Q(a$1("div", { role: "status", children: "No modules to display." }), parentNode);
@@ -41866,7 +41871,7 @@ var drawChart = (function (exports) {
 
   const Main = () => {
       const { availableSizeProperties, rawHierarchy, getModuleSize, layout, data } = j(StaticContext);
-      const [sizeProperty, setSizeProperty] = d(availableSizeProperties[0]);
+      const [sizeProperty, setSizeProperty] = d(() => getDefaultSize(data));
       const [selectedNode, setSelectedNode] = d(undefined);
       const { getModuleFilterMultiplier, setExcludeFilter, setIncludeFilter } = useFilter();
       const getNodeSizeMultiplier = w(() => {
@@ -42679,6 +42684,7 @@ var drawChart = (function (exports) {
       }
       return availableSizeProperties;
   };
+  const getDefaultSize = ({ env }) => { var _a, _b; return \`\${(_b = (_a = env.templateOptions) === null || _a === void 0 ? void 0 : _a.defaultSize) !== null && _b !== void 0 ? _b : "rendered"}Length\`; };
 
   const renderEmptyReport = (parentNode) => {
       Q(a$1("div", { role: "status", children: "No modules to display." }), parentNode);
@@ -45919,7 +45925,7 @@ var drawChart = (function (exports) {
 
   const Main = () => {
       const { availableSizeProperties, rawHierarchy, getModuleSize, layout, data } = j(StaticContext);
-      const [sizeProperty, setSizeProperty] = d(availableSizeProperties[0]);
+      const [sizeProperty, setSizeProperty] = d(() => getDefaultSize(data));
       const [selectedNode, setSelectedNode] = d(undefined);
       const { getModuleFilterMultiplier, setExcludeFilter, setIncludeFilter } = useFilter();
       console.time("getNodeSizeMultiplier");

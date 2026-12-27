@@ -239,6 +239,58 @@ describe("CLI contract", () => {
     },
   );
 
+  const writeWithDefaultSize = (
+    filename: string,
+    data: VisualizerData,
+    defaultSize: "rendered" | "gzip" | "brotli",
+    options = data.options,
+  ) =>
+    writeFile(
+      path.join(cwd, filename),
+      JSON.stringify({ ...data, env: { ...data.env, templateOptions: { defaultSize } }, options }),
+    );
+
+  it("keeps defaultSize when merged reports agree", async () => {
+    await writeWithDefaultSize("rollup.json", rollupData, "gzip");
+    await writeWithDefaultSize("rolldown.json", rolldownData, "gzip");
+    const result = run([
+      "--template=raw-data",
+      "--filename=result.json",
+      "rollup.json",
+      "rolldown.json",
+    ]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
+    expect((await readReport()).env.templateOptions).toEqual({ defaultSize: "gzip" });
+  });
+
+  it.each([
+    { files: ["rollup.json", "rolldown.json"], expected: { defaultSize: "brotli" } },
+    { files: ["rolldown.json", "rollup.json"], expected: undefined },
+  ])("warns and uses the first report's defaultSize: $files", async ({ files, expected }) => {
+    await writeWithDefaultSize("rollup.json", rollupData, "brotli");
+    const result = run(["--template=raw-data", "--filename=result.json", ...files]);
+
+    expect(result.status).toBe(0);
+    expect(result.stderr.trim().split("\n")).toHaveLength(1);
+    expect(result.stderr).toContain(`templateOptions.defaultSize in ${files[1]} differs`);
+    expect((await readReport()).env.templateOptions).toEqual(expected);
+  });
+
+  it("fails when a treemap-v2 merge drops the size used by defaultSize", async () => {
+    await writeWithDefaultSize("rollup.json", rollupData, "gzip");
+    await writeWithDefaultSize("rolldown.json", rolldownData, "gzip", {
+      ...rolldownData.options,
+      gzip: false,
+    });
+    const result = run(["--template=treemap-v2", "rollup.json", "rolldown.json"]);
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('templateOptions.defaultSize is "gzip"');
+    expect(await readdir(cwd)).not.toContain("stats.html");
+  });
+
   it("warns once per report when multiple measurement settings differ", async () => {
     await writeFile(
       path.join(cwd, "rolldown.json"),

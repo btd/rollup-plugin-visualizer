@@ -17,3 +17,6 @@ export const getAvailableSizeOptions = (options: VisualizerData["options"]): Siz
 
   return availableSizeProperties;
 };
+
+export const getDefaultSize = ({ env }: VisualizerData): SizeKey =>
+  `${env.templateOptions?.defaultSize ?? "rendered"}Length`;

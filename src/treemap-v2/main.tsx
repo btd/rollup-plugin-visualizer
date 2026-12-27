@@ -2,7 +2,7 @@ import { displayModuleId } from "../../shared/display-module-id.js";
 import { useMemo, useReducer, useRef, useState } from "preact/hooks";
 import { PanelRightClose, PanelRightOpen } from "lucide-preact";
 import type { VisualizerData } from "../../shared/types";
-import { getAvailableSizeOptions } from "../sizes";
+import { getAvailableSizeOptions, getDefaultSize } from "../sizes";
 import { SideBar } from "../sidebar";
 import { useFilter } from "../use-filter";
 import { InspectorData, type OutputNode } from "./data";
@@ -13,7 +13,7 @@ import { initialInspector, inspectorReducer, type Selection } from "./state";
 export function Main({ data }: { data: VisualizerData }) {
   const model = useMemo(() => new InspectorData(data), [data]);
   const metrics = useMemo(() => getAvailableSizeOptions(data.options), [data]);
-  const [metric, setMetric] = useState(metrics[0]);
+  const [metric, setMetric] = useState(() => getDefaultSize(data));
   const [open, setOpen] = useState(true);
   const [state, dispatch] = useReducer(inspectorReducer, initialInspector);
   const panel = useRef<InspectorHandle>(null);
