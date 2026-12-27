@@ -18,8 +18,5 @@ export const getAvailableSizeOptions = (options: VisualizerData["options"]): Siz
   return availableSizeProperties;
 };
 
-export const getDefaultSize = ({ env, options }: VisualizerData): SizeKey => {
-  if (env.defaultSize === "gzip" && options.gzip) return "gzipLength";
-  if (env.defaultSize === "brotli" && options.brotli) return "brotliLength";
-  return "renderedLength";
-};
+export const getDefaultSize = ({ env }: VisualizerData): SizeKey =>
+  `${env.templateOptions?.defaultSize ?? "rendered"}Length`;

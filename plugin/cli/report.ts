@@ -45,6 +45,8 @@ export const filterCompatibleReports = (fileContents: ReportFile[]): ReportFile[
   return compatible;
 };
 
+const getDefaultSize = ({ env }: VisualizerData) => env.templateOptions?.defaultSize ?? "rendered";
+
 export const warnAboutMixedSettings = (fileContents: ReportFile[], sharedMetrics = false): void => {
   const first = fileContents[0];
   for (const { file, data } of fileContents.slice(1)) {
@@ -54,6 +56,11 @@ export const warnAboutMixedSettings = (fileContents: ReportFile[], sharedMetrics
     if (differences.length > 0) {
       warn(
         `Settings in ${file} differ from ${first.file} (${differences.join(", ")}). ${sharedMetrics ? "Treemap v2 enables compressed metrics only when every input provides them; measurements may not be comparable." : `Using settings from ${first.file} for the merged report; measurements may not be comparable.`}`,
+      );
+    }
+    if (getDefaultSize(data) !== getDefaultSize(first.data)) {
+      warn(
+        `templateOptions.defaultSize in ${file} differs from ${first.file}. Using "${getDefaultSize(first.data)}" from ${first.file} for the merged report.`,
       );
     }
   }

@@ -59,7 +59,7 @@ const bundle = await rollup({
       projectRoot: "/viewer/",
       gzipSize: true,
       brotliSize: true,
-      defaultSize: "gzip",
+      templateOptions: { defaultSize: "gzip" },
     }),
   ],
 });
