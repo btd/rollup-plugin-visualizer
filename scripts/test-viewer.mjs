@@ -57,6 +57,9 @@ const bundle = await rollup({
       filename: "report.json",
       emitFile: true,
       projectRoot: "/viewer/",
+      gzipSize: true,
+      brotliSize: true,
+      defaultSize: "gzip",
     }),
   ],
 });
@@ -259,8 +262,14 @@ try {
       const report = await context.newPage();
       await report.goto(destination);
       await readyReport(report);
-      if (!(name !== "chromium" && template === "treemap-3d"))
+      if (destination === url) {
         await report.locator("main svg, main canvas").first().waitFor({ state: "attached" });
+        if (template !== "network") {
+          assert(await report.getByLabel("Gzip", { exact: true }).isChecked());
+          await report.getByLabel("Brotli", { exact: true }).check();
+          assert(await report.getByLabel("Brotli", { exact: true }).isChecked());
+        }
+      }
       await report.setViewportSize({ width: 960, height: 720 });
       assert.equal(await report.locator("main").getAttribute("data-viewer-state"), "ready");
       if (template === "network") {

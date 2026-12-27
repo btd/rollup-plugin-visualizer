@@ -96,6 +96,8 @@ export interface PluginVisualizerOptions {
    */
   brotliSize?: boolean;
 
+  defaultSize?: "rendered" | "gzip" | "brotli";
+
   /**
    * If plugin should use sourcemap to calculate sizes of modules. By idea it will present more accurate results.
    * `gzipSize` and `brotliSize` does not make much sense with this option.
@@ -247,6 +249,7 @@ export function visualizer(
         ...report,
         env: {
           rollup: this.meta.rollupVersion,
+          ...(opts.defaultSize && { defaultSize: opts.defaultSize }),
         },
         options: {
           gzip: gzipSize,
